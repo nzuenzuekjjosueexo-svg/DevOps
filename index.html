@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content=""width=device-width, initial-scale="1.0">
+    <title>Générateur de Blague</title>
+    <style>
+        /* Les variables pour changer l'ambiance facilement */
+        :root {
+            --bg-color: #ffffff;
+            --card-bg: rgba(255, 0, 0, 0.884);
+            --accent-color: #ff0000;
+            --text-color: #ffffff;
+        }
+
+        body{
+            background-color: radial-gradient(ellipse at top left, #3a0050 0%, #0d0e15 50%, #001a3a 100%);
+            color: #744040;
+            font-family: 'Bradley Hand ITC', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        /* La carte principale avec un effet de lueur néon */
+        .container {
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.5);
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(255, 0, 127, 0.2), inset 0 0 10px rgba(0, 255, 255, 0.05);
+            border-radius: 12px;
+            -webkit-backdrop-filter: blur(16px);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 0, 127, 0.35);
+            max-width: 450px;
+            width: 90%;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            color: var(--text-color);
+            text-shadow: 0 0 8px var(--text-color);
+            margin-bottom: 25px;
+        }
+
+        /* Zone d'affichage de l'excuse */
+        .excuse-box {
+            min-height: 80px;
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            display: flex;
+            align-items:center;
+            justify-content: center;
+            color: #000000;
+            font-style: italic;
+            border-left: 4px solid var(--accent-color);
+            padding-left: 15px;
+            transition: all 0.3s ease;
+        }
+
+        /* Le fameux bouton Cyberpunk */
+        .btn {
+            background: transparent;
+            color: var(--accent-color);
+            border: 2px solid var(--accent-color);
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: bold;
+            font-family: 'Bradley Hand ITC', Courier, monospace;
+            cursor: pointer;
+            border-radius: 4px;
+            position: relative;
+            transition: all 0.2s ease;
+            box-shadow: 0 0 10px rgba(255, 0, 127, 0.4);
+        }
+
+        .btn:hover {
+            background-color: var(--accent-color);
+            color: var(--bg-color);
+            box-shadow: 0 0 25px var(--accent-color);
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>EXCUSES POUR DES DEVELOPPEUR😅</h1>
+        <div class="excuse-box" id="excuseDisplay">
+            Clique sur le bouton si le code a planté en prod...
+        </div>
+        <button class="btn" onclick="genererExcuse()">GENERER UNE EXCUSE</button>
+    </div>
+
+    <script>
+        // Un petit tableau d'excuse bien senties
+        const excuse = [
+            "Pourtant, ça marchait en local sur ma machine.",
+            "C'est sûrement un problème de cache, vide ton navigateur.",
+            "La version de node.js sur le serveur est hantée, c'est pas ma faute.",
+            "Ce n'est pas un bug, c'est une fonctionnalité surprise.",
+            "J'ai écrit ça juste avant mon troisième café, je ne me souviens de rien.",
+            "C'est l'IA qui a généner cette fonction, va te plaindre aux robots.",
+            "Quelqu'un a dû push directement sur la branche main pendant que je dormais.",
+            "Le code est propre, c'est la physique quantique qui déstabilise les bits.",
+            "Il fonctionnait hier à 23h59, je le jure.",
+            "Bon, on dirait que tu vas devoir redémarer ton ordinateur."
+        ];
+
+        function genererExcuse() {
+            const display = document.getElementById('excuseDisplay');
+
+            // Petit effet visuel d'effacement rapide
+            display.style.opacity = 0;
+
+            setTimeout(() => {
+                // Choix d'une excuse aléatoire différente de la précédente
+                const randomIndex = Math.floor(Math.random() * excuse.length);
+                display.innerText = excuse[randomIndex];
+                display.style.opacity = 1;
+            }, 200);
+        }
+    </script>
+
+</body>
+</html>
